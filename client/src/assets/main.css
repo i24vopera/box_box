@@ -1,16 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --color-bg: #26262b;
+  --color-bg: hsl(240, 6%, 5%);
   --color-text: #dfdfdf;
+  --color-accent: #e10600;
+  --color-accent-hover: hsl(1, 96%, 30%);
+  --color-surface: #26262b;
+  --color-border: hsl(30, 6%, 30%);
+  --font-roboto: "Roboto", sans-serif;
+  --font-mono: "Roboto Mono", monospace;
+  --font-condensed: "Oswald", sans-serif;
 }
 
 @theme {
   --color-bg: var(--color-bg);
   --color-text: var(--color-text);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-surface: var(--color-surface);
+  --color-border: var(--color-border);
+  --font-roboto: var(--font-roboto);
+  --font-mono: var(--font-mono);
+  --font-condensed: var(--font-condensed);
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-text);
+  font-family: var(--font-roboto);
 }

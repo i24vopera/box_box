@@ -1,9 +1,11 @@
 <script setup>
-import TheWelcome from '../components/TheWelcome.vue'
+import TeamCreateSection from '@/components/sections/TeamCreateSection.vue';
+
+
 </script>
 
 <template>
   <main>
-    <TheWelcome />
+    <TeamCreateSection />
   </main>
 </template>
