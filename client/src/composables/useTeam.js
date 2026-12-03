@@ -1,4 +1,4 @@
-import { ref } from "vue"
+import { ref, toRaw } from "vue"
 
 const defUpgrade = {
     id: 0,
@@ -51,14 +51,20 @@ const team = ref(JSON.parse(localStorage.getItem("boxbox_team")) || null)
 
 export function useTeam() {
     const idkTeam = () => {
-        console.log(`Team debug: ${team.value}`)
+        console.log("Team debug:", team.value)
         if (!team.value) localStorage.setItem("boxbox_team", JSON.stringify(defTeam))
         team.value = JSON.parse(localStorage.getItem("boxbox_team"))
-        console.log(`Team debug 2: ${team.value}`)
+        console.log("Team debug 2:", team.value)
+    }
+
+    const removeTeam = () => {
+        localStorage.removeItem("boxbox_team")
+        alert(JSON.parse(localStorage.getItem("boxbox_team")))
     }
 
     return {
         idkTeam,
+        removeTeam,
         team
     }
 }
