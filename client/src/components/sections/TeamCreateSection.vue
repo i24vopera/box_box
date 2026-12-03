@@ -8,5 +8,9 @@
 </template>
 
 <script setup>
+import { useTeam } from '@/composables/useTeam';
 
+const { idkTeam } = useTeam()
+
+idkTeam()
 </script>
