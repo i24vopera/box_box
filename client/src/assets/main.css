@@ -3,6 +3,7 @@
 :root {
   --color-bg: hsl(240, 6%, 5%);
   --color-text: #dfdfdf;
+  --color-text-muted: hsl(0, 0%, 67%);
   --color-accent: #e10600;
   --color-accent-hover: hsl(1, 96%, 30%);
   --color-surface: #26262b;
@@ -15,6 +16,7 @@
 @theme {
   --color-bg: var(--color-bg);
   --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
   --color-accent: var(--color-accent);
   --color-accent-hover: var(--color-accent-hover);
   --color-surface: var(--color-surface);
