@@ -4,24 +4,20 @@
     <!-- <button class="text-xl font-semibold font-condensed uppercase cursor-pointer px-5 py-2 border-2 border-border rounded-md hover:bg-accent hover:border-accent transition-colors" @click="removeTeam">Smazat starý tým</button> -->
     <form action="" @click.stop class="uppercase font-condensed flex flex-col gap-1">
       <label for="teamNameInput" class="text-sm">Název týmu</label>
-      <input type="text" id="teamNameInput" class="bg-surface border border-border rounded-md max-w-2/3 font-light font-roboto">
+      <input type="text" id="teamNameInput" class="bg-surface border border-border rounded-md max-w-2/3 font-light font-roboto p-1" placeholder="Zde zadejte název týmu">
 
       <p class="mt-8 text-xl">Vyberte scénář</p>
       <div class="flex justify-evenly">
-        <div class="w-1/4 bg-surface rounded-lg border border-border p-3 cursor-pointer hover:text-accent transition-colors">
-          <p class="text-center font-semibold">Technologický gigant</p>
-          <p class="text-sm text-text-muted normal-case font-roboto">Skvělý rozpočet, skromný štáb, solidní vůz.</p>
-          <p class="text-sm text-text normal-case font-roboto mt-2">Rozpočet $100 M · Vůz 68 · Štáb 85</p>
-        </div>
-        <div class="w-1/4 bg-surface rounded-lg border border-border p-3 cursor-pointer hover:text-accent transition-colors">
-          <p class="text-center font-semibold">Daddy's Money</p>
-          <p class="text-sm text-text-muted normal-case font-roboto">Obří rozpočet, ale pomalý vůz a slabý štáb.</p>
-          <p class="text-sm text-text normal-case font-roboto mt-2">Rozpočet $200 M · Vůz 60 · Štáb 55</p>
-        </div>
-        <div class="w-1/4 bg-surface rounded-lg border border-border p-3 cursor-pointer hover:text-accent transition-colors">
-          <p class="text-center font-semibold">Návrat Legendy</p>
-          <p class="text-sm text-text-muted normal-case font-roboto">Rychlý vůz, ideální rozpočet, ale vysoký tlak sponzorů.</p>
-          <p class="text-sm text-text normal-case font-roboto mt-2">Rozpočet $140 M · Vůz 78 · Štáb 65</p>
+        <div
+        class="w-1/4 bg-surface rounded-lg border p-3 cursor-pointer hover:text-accent transition-all"
+        v-for="item in scenarios"
+        :key="'scenario-' + item.id"
+        :class="selectedScenario === item.id ? 'border-accent translate-y-2' : 'border-border'"
+        @click="selectScenario(item.id)"
+        >
+          <p class="text-center font-semibold">{{ item.name }}</p>
+          <p class="text-sm text-text-muted normal-case font-roboto">{{ item.desc }}</p>
+          <p class="text-sm text-text normal-case font-roboto mt-2">Rozpočet ${{ item.money }} M · Vůz {{ item.car }} · Štáb {{ item.staff }}</p>
         </div>
       </div>
 
@@ -60,6 +56,39 @@ const allDrivers = ref([
     skill: 92
   }
 ])
+
+const selectedScenario = ref(0)
+
+const scenarios = [
+  {
+    id: 0,
+    name: "Technologický gigant",
+    desc: "Skvělý rozpočet, skromný štáb, solidní vůz.",
+    money: 100,
+    car: 68,
+    staff: 85
+  },
+  {
+    id: 1,
+    name: "Daddy's Money",
+    desc: "Obří rozpočet, ale pomalý vůz a slabý štáb.",
+    money: 200,
+    car: 60,
+    staff: 55
+  },
+  {
+    id: 2,
+    name: "Návrat Legendy",
+    desc: "Rychlý vůz, ideální rozpočet, ale vysoký tlak sponzorů.",
+    money: 140,
+    car: 78,
+    staff: 65
+  }
+]
+
+const selectScenario = (id) => {
+  selectedScenario.value = id
+}
 
 idkTeam()
 </script>
